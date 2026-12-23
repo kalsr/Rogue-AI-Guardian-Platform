@@ -1,0 +1,23 @@
+
+Rogueai_Guardian-Platform-Link:
+
+
+
+https://hs2kqjes4wutccgrt4a9w9.streamlit.app/
+
+
+
+
+Explanation:
+
+KNet RogueAI Guardian, developed by Randy Singh of Kalsnet (KNet) Consulting, is an AI security monitoring and decision-support application designed to help organizations identify potential security risks involving AI agents, military networks, sensitive information, and mission-related systems. The application evaluates AI agent activities, checks whether network connections and requested actions follow approved security rules, identifies unusual access patterns, monitors communication between multiple AI agents, and reviews changes initiated by AI systems. Its purpose is to help security teams understand potential threats, identify suspicious activity, and make better-informed decisions before risks affect critical systems.
+
+The application provides military network AI protection by examining network zones, destination addresses, communication protocols, connection volumes, approved destinations, and expected activity patterns. It includes AI Agent Zero Trust evaluation, which checks an agent’s identity, authentication status, assigned role, requested resource, requested action, and privilege level before determining whether access should be allowed, denied, or referred for human approval. Its insider threat analysis reviews access times, sensitive records accessed, information classification levels, failed access attempts, and changes to security settings to identify potentially suspicious behavior. The multi-agent security monitoring capability examines communication between AI agents, verifies whether agent relationships are authorized, evaluates shared information and task assignments, and displays agent relationships for easier review. The mission system protection capability evaluates AI-initiated system changes, their potential impact, whether the change is within an approved maintenance window, and whether human authorization is required.
+
+The application works by generating synthetic demonstration records or accepting data uploaded by the user in CSV or Excel format. Users can map uploaded spreadsheet columns to the application’s analysis fields, select a security use case, filter records, and review the results. The application applies transparent demonstration rules to evaluate the records and categorize findings for further review. A dashboard presents record totals, flagged records, and records that were not flagged. Charts and visual diagrams help users understand the findings, while detailed tables allow individual records to be examined. Users can export results and reports in CSV, PDF, Word, and text formats for documentation, analysis, and briefings.
+
+The application is developed using Python and Streamlit. Python provides the application logic and security evaluation rules, while Streamlit creates the interactive web interface. Pandas handles data loading, organization, filtering, and analysis. Plotly creates interactive charts and graphical summaries. Graphviz produces diagrams that help explain relationships between AI agents and security components. ReportLab generates PDF reports, and python-docx creates Word documents. CSV and Excel support allow users to bring their own datasets into the application, while Python’s random and datetime libraries support synthetic demonstration data and time-related fields.
+
+KNet RogueAI Guardian can help organizations improve visibility into AI-related security activity, review access-control decisions, identify unusual behavior, examine communication among AI agents, and document possible security concerns. It can support cybersecurity demonstrations, AI governance discussions, security awareness, policy development, and early-stage evaluation of AI security procedures. For defense and government organizations, it provides a practical way to demonstrate how AI security controls and monitoring concepts can be organized across network, identity, insider-threat, multi-agent, and mission-system environments.
+
+The current application is a demonstration and decision-support tool. Its default records are synthetic, and its evaluation results are produced using transparent sample rules. It does not connect to or monitor live DISA, DoD, cloud, network, or mission systems, and it is not a trained operational threat-detection model. Any uploaded data is evaluated using the application’s demonstration logic. Findings should therefore be reviewed and validated by qualified security personnel before being used in operational decisions.

@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KNet RogueAI Guardian - Agentic AI security monitoring and protection demonstration by Kalsnet KNet Consulting.">
+  <title>KNet RogueAI Guardian | Kalsnet</title>
+
+  <style>
+    :root {
+      --navy: #0f2027;
+      --blue: #1769aa;
+      --cyan: #00e6ff;
+      --pale: #cceeff;
+      --ink: #203040;
+      --muted: #536779;
+      --surface: #ffffff;
+      --soft: #eef6fb;
+      --line: #d7e5ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f3f7fa;
+      line-height: 1.7;
+    }
+
+    header {
+      color: white;
+      background: linear-gradient(
+        120deg,
+        #0f2027,
+        #203a43,
+        #2c5364
+      );
+      padding: 58px 22px 48px;
+      text-align: center;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      letter-spacing: .3px;
+      line-height: 1.15;
+    }
+
+    header .subtitle {
+      color: var(--pale);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 15px 0 5px;
+    }
+
+    header .tagline {
+      max-width: 850px;
+      margin: 14px auto 0;
+      color: #e1edf5;
+      font-size: 1.02rem;
+    }
+
+    nav {
+      background: #102c3a;
+      padding: 11px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 12px rgba(0,0,0,.13);
+    }
+
+    nav a {
+      color: #e8f7ff;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px 11px;
+      font-size: .91rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 32px auto;
+      padding: 0 20px 45px;
+    }
+
+    section {
+      background: var(--surface);
+      margin: 0 0 23px;
+      padding: 29px 32px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      box-shadow: 0 5px 18px rgba(20, 55, 80, .055);
+    }
+
+    h2 {
+      color: #123b67;
+      font-size: 1.55rem;
+      line-height: 1.3;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #dcecf7;
+    }
+
+    h3 {
+      color: #1769aa;
+      font-size: 1.12rem;
+      margin: 22px 0 7px;
+    }
+
+    p {
+      margin: 0 0 13px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .intro {
+      font-size: 1.08rem;
+    }
+
+    .capability {
+      padding: 5px 0 16px;
+      border-bottom: 1px solid #e5edf3;
+    }
+
+    .capability:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .tool-name {
+      color: #123b67;
+      font-weight: 700;
+    }
+
+    .notice {
+      background: #fff8e9;
+      border-left: 4px solid #c18a2d;
+      padding: 16px 18px;
+      border-radius: 7px;
+      color: #59451f;
+    }
+
+    .demo {
+      text-align: center;
+      background: linear-gradient(120deg, #123b67, #1769aa);
+      color: white;
+      border: 0;
+      padding: 38px 25px;
+    }
+
+    .demo h2 {
+      color: white;
+      border-bottom-color: rgba(255,255,255,.25);
+    }
+
+    .demo p {
+      max-width: 760px;
+      margin: 0 auto 20px;
+      color: #e5f3ff;
+    }
+
+    .demo-link {
+      display: inline-block;
+      background: var(--cyan);
+      color: #082b3b;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 13px 25px;
+      border-radius: 7px;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .demo-link:hover {
+      background: #8ff5ff;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      color: #dceaf3;
+      background: #102c3a;
+      padding: 25px 18px;
+      font-size: .92rem;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 42px 18px 36px;
+      }
+
+      section {
+        padding: 23px 20px;
+      }
+
+      nav {
+        position: static;
+      }
+
+      nav a {
+        margin: 5px 7px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>KNet RogueAI Guardian</h1>
+
+      <div class="subtitle">
+        Developed by Randy Singh from Kalsnet (KNet) Consulting
+      </div>
+
+      <p class="tagline">
+        Enterprise AI agent behavioral detection, risk assessment,
+        and prevention demonstration for government, military,
+        and enterprise environments.
+      </p>
+    </div>
+  </header>
+
+  <nav aria-label="Page navigation">
+    <a href="#overview">Overview</a>
+    <a href="#capabilities">Security Capabilities</a>
+    <a href="#workflow">How It Works</a>
+    <a href="#technology">Tools and Technologies</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#reporting">Reporting</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#deployment">Operational Considerations</a>
+    <a href="#demo">Live Demo</a>
+  </nav>
+
+  <main>
+
+    <section id="overview">
+      <h2>Application Overview</h2>
+
+      <p class="intro">
+        KNet RogueAI Guardian is an AI security monitoring and protection
+        platform designed to help organizations identify, monitor, assess,
+        and control potentially unauthorized or suspicious activities
+        performed by autonomous AI agents operating within enterprise,
+        military, and government networks.
+      </p>
+
+      <p>
+        As organizations increasingly adopt Agentic AI systems that can
+        independently access applications, retrieve information,
+        communicate with other agents, and execute tasks, new security
+        risks emerge. These include unauthorized network connections,
+        excessive privileges, suspicious data access, unauthorized
+        communication between AI agents, and potentially harmful changes
+        to mission-critical systems.
+      </p>
+
+      <p>
+        KNet RogueAI Guardian addresses these challenges through five
+        integrated security capabilities that provide visibility into
+        AI agent behavior, evaluate activities against security policies,
+        identify potential risks, and present findings for human
+        security analysts to investigate.
+      </p>
+    </section>
+
+    <section id="capabilities">
+      <h2>Five Major Security Capabilities</h2>
+
+      <div class="capability">
+        <h3>Military Network AI Protection</h3>
+
+        <p>
+          This capability monitors AI agents operating across military
+          and enterprise network environments. It examines network
+          destinations, source network zones, communication protocols,
+          and connection volumes to identify potentially unauthorized
+          connections or unusual network behavior. If an AI agent
+          attempts to communicate with an unknown external host or
+          access a restricted command network outside its approved
+          authorization, the application identifies the activity for
+          security review. This helps network defenders recognize
+          suspicious connections and potential compromises before
+          they affect important mission systems.
+        </p>
+      </div>
+
+      <div class="capability">
+        <h3>AI Agent Zero Trust Security</h3>
+
+        <p>
+          This capability applies Zero Trust security principles to
+          AI agents by evaluating their identities, authentication
+          status, assigned roles, requested resources, and privilege
+          levels before allowing access. It checks whether an agent
+          is authorized to read information, update records, delete
+          data, or modify security permissions. Requests involving
+          administrator-level privileges or sensitive resources can
+          be denied or held for human approval. This reduces excessive
+          permissions and helps ensure that AI agents receive only
+          the access necessary to perform their assigned responsibilities.
+        </p>
+      </div>
+
+      <div class="capability">
+        <h3>AI Insider Threat Detection</h3>
+
+        <p>
+          This capability identifies unusual AI agent activities that
+          could indicate compromised identities, misuse, or unauthorized
+          access. It evaluates the number of records accessed, information
+          classification levels, access times, unsuccessful access
+          attempts, and attempts to modify security settings. An AI
+          agent accessing unusually large amounts of controlled
+          information or repeatedly attempting unauthorized operations
+          may receive a higher risk classification. The resulting alerts
+          provide security analysts with investigation leads rather
+          than automatically assuming that unusual behavior represents
+          malicious activity.
+        </p>
+      </div>
+
+      <div class="capability">
+        <h3>Multi-Agent Security Monitoring</h3>
+
+        <p>
+          This capability monitors interactions between multiple
+          autonomous AI agents, including communication, task delegation,
+          information sharing, and handoffs. It evaluates whether the
+          sending and receiving agents have an approved trust relationship
+          and whether the information being shared is appropriate.
+          A relationship graph illustrates how agents communicate with
+          each other and highlights unauthorized interactions. This is
+          particularly valuable in Agentic AI environments where one
+          coordinating agent may delegate work to several specialized
+          agents. It helps organizations identify unauthorized delegation,
+          unexpected communication paths, and potentially dangerous
+          information-sharing activities.
+        </p>
+      </div>
+
+      <div class="capability">
+        <h3>AI Mission System Protection</h3>
+
+        <p>
+          This capability protects important military, government,
+          and enterprise systems from unauthorized changes initiated
+          by AI agents. It examines requested configuration changes,
+          affected systems, operational impact, approved maintenance
+          windows, and documented human authorization. High-impact
+          activities, such as disabling endpoint protection, changing
+          firewall rules, or deleting backup snapshots, can be held
+          for approval or flagged for review when required controls
+          are missing. This helps preserve system availability,
+          configuration integrity, and operational continuity.
+        </p>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>How the Application Works</h2>
+
+      <p>
+        The application provides a structured security analysis workflow.
+        First, the user selects one of the five security use cases.
+        The application then generates synthetic demonstration records
+        or accepts an uploaded CSV or Excel dataset. Uploaded information
+        can be mapped to the appropriate application fields, allowing
+        different organizational data formats to be analyzed.
+      </p>
+
+      <p>
+        The application applies transparent security rules to evaluate
+        network activity, authentication, access privileges, data usage,
+        agent relationships, or system changes, depending on the selected
+        use case. Each record receives an appropriate status or decision,
+        such as Compliant, Review, Allow, Deny, Human Approval, Low,
+        Medium, or High.
+      </p>
+
+      <p>
+        Users can filter records, examine individual events, view
+        security metrics, and explore interactive charts and relationship
+        diagrams. The application then summarizes the findings and
+        provides downloadable reports and datasets for further
+        investigation.
+      </p>
+    </section>
+
+    <section id="technology">
+      <h2>Tools and Technologies Used</h2>
+
+      <p>
+        <span class="tool-name">Python</span> is the primary programming
+        language. It implements the application logic, generates
+        demonstration datasets, evaluates security rules, processes
+        uploaded information, and produces security findings.
+      </p>
+
+      <p>
+        <span class="tool-name">Streamlit</span> provides the interactive
+        web interface. It supports navigation, selection menus,
+        file uploads, filters, metrics, data tables, interactive
+        controls, and report downloads.
+      </p>
+
+      <p>
+        <span class="tool-name">Pandas</span> manages structured security
+        information. It organizes records, processes CSV and Excel files,
+        maps uploaded columns, calculates security classifications,
+        filters datasets, and summarizes results.
+      </p>
+
+      <p>
+        <span class="tool-name">Plotly Express</span> creates interactive
+        charts, including bar charts, pie charts, histograms, and scatter
+        plots. These visualizations help analysts identify suspicious
+        patterns, understand risk distributions, and compare security
+        findings.
+      </p>
+
+      <p>
+        <span class="tool-name">Plotly Graph Objects</span> creates
+        the application's conceptual detection workflow, illustrating
+        how agent activity moves through policy checks, risk
+        classification, analyst review, and approved response.
+      </p>
+
+      <p>
+        <span class="tool-name">Graphviz</span> generates security
+        architecture diagrams and AI agent relationship graphs.
+        It visually represents network protection, Zero Trust decisions,
+        insider threat analysis, multi-agent communication, and
+        mission-system change controls.
+      </p>
+
+      <p>
+        <span class="tool-name">ReportLab</span> generates downloadable
+        PDF security reports containing application explanations,
+        findings, and selected datasets.
+      </p>
+
+      <p>
+        <span class="tool-name">Python-docx</span> creates Microsoft
+        Word reports with formatted headings, explanations, findings,
+        and structured data tables.
+      </p>
+
+      <p>
+        <span class="tool-name">Random and Datetime</span> support
+        repeatable synthetic security data generation and
+        application-related date and time functionality.
+      </p>
+
+      <p>
+        <span class="tool-name">CSV and Excel Processing</span> allow
+        users to upload organizational datasets for demonstration
+        analysis. Excel support uses the appropriate Pandas
+        Excel-reading engine, such as openpyxl.
+      </p>
+    </section>
+
+    <section id="analysis">
+      <h2>Data Analysis and Security Visualization</h2>
+
+      <p>
+        KNet RogueAI Guardian provides interactive security dashboards
+        that allow analysts to examine both individual records and
+        overall security trends. Depending on the selected use case,
+        the application displays network connection patterns, access
+        decisions, privilege levels, suspicious data access, failed
+        authentication attempts, AI agent communication relationships,
+        and mission-system change decisions.
+      </p>
+
+      <p>
+        The dashboards summarize the number of records analyzed,
+        the number flagged for review, and the number not flagged.
+        Analysts can narrow the results using status and category
+        filters and select which columns they want to display.
+        These features make security information easier to understand
+        and help prioritize investigations.
+      </p>
+    </section>
+
+    <section id="reporting">
+      <h2>Reporting and Export Capabilities</h2>
+
+      <p>
+        The application provides multiple reporting options to support
+        security reviews, demonstrations, documentation, and management
+        briefings. Users can download selected records in CSV format,
+        export complete datasets, and generate reports in PDF,
+        Microsoft Word, and plain-text formats.
+      </p>
+
+      <p>
+        Reports include the selected security use case, its purpose,
+        operational explanation, benefits, findings, and associated
+        demonstration records. This makes it easier to preserve
+        security analysis results and share them with technical teams,
+        management, and authorized security personnel.
+      </p>
+    </section>
+
+    <section id="benefits">
+      <h2>Real-World Benefits</h2>
+
+      <p>
+        KNet RogueAI Guardian addresses an emerging cybersecurity
+        challenge: securing organizations as they increasingly
+        depend on autonomous AI agents. It can help military and
+        government organizations improve visibility into AI activities,
+        identify suspicious network connections, enforce least-privilege
+        access, detect unusual data usage, monitor communication between
+        autonomous agents, and prevent unauthorized changes to
+        critical systems.
+      </p>
+
+      <p>
+        It also supports security policy evaluation, operational
+        risk assessment, incident investigation, and AI governance
+        initiatives. For DISA and Department of Defense environments,
+        the five capabilities provide a practical demonstration of
+        how Agentic AI security monitoring and Zero Trust principles
+        can support mission assurance, network protection, and
+        responsible AI adoption.
+      </p>
+    </section>
+
+    <section id="deployment">
+      <h2>Important Operational Considerations</h2>
+
+      <p class="notice">
+        The current application is a working demonstration prototype,
+        not a production-connected military cybersecurity monitoring
+        system. Its demonstration records are synthetic, and its
+        detection results are generated through transparent sample
+        rules rather than a trained AI detection model.
+      </p>
+
+      <p>
+        Although it supports uploading organizational CSV and Excel
+        datasets, it does not independently connect to live DoD,
+        DISA, cloud, network, or mission systems. Operational deployment
+        would require approved integrations with identity management
+        systems, network telemetry, security monitoring platforms,
+        policy repositories, and authorized response mechanisms.
+        Security rules would also need validation by qualified
+        cybersecurity personnel. Human review remains essential
+        before taking operational action.
+      </p>
+    </section>
+
+    <section>
+      <h2>Overall Value to DISA and Government Organizations</h2>
+
+      <p>
+        KNet RogueAI Guardian demonstrates a practical approach to
+        protecting government and military environments as autonomous
+        AI adoption expands. Rather than monitoring only traditional
+        users and devices, it focuses on AI agents as independently
+        operating digital identities that must be authenticated,
+        authorized, monitored, and governed.
+      </p>
+
+      <p>
+        Its five integrated capabilities provide a foundation for
+        future enhancements involving AI governance, Zero Trust
+        enforcement, behavioral analytics, multi-agent security,
+        and mission-system protection. It offers DISA, DoD, and
+        other government organizations a demonstration platform
+        for exploring how AI security controls can evolve to address
+        the risks associated with next-generation autonomous systems.
+      </p>
+    </section>
+
+    <section class="demo" id="demo">
+      <h2>Launch the KNet RogueAI Guardian Demonstration</h2>
+
+      <p>
+        Explore the interactive application, select a security
+        use case, review the demonstration data, examine the charts
+        and findings, and test the available reporting and
+        export capabilities.
+      </p>
+
+      <a
+        class="demo-link"
+        href="https://hs2kqjes4wutccgrt4a9w9.streamlit.app/"
+
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Launch Live Application Demo
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>KALSNET (KNet) Consulting Services</strong><br>
+    Securing the Future Through AI and Cyber Resilience<br>
+    Developed by Randy Singh
+  </footer>
+
+</body>
+</html>
